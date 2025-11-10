@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uniclass App</title>
+
+    <style>
+      :root {
+        --primary: #0a3c73;
+        --bg: #fff;
+        --text: #000;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+      }
+
+      /* HEADER */
+      header {
+        background: var(--primary);
+        color: white;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      #menuBtn {
+        cursor: pointer;
+        font-size: 25px;
+      }
+
+      #calendarIcon {
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* PAGE CONTAINER - desktop layout */
+      .page-container {
+        display: flex;
+        width: 100%;
+      }
+
+      /* SIDE MENU */
+      .side-menu {
+        position: fixed;
+        top: 0;
+        left: -260px;
+        width: 260px;
+        height: 100vh;
+        background: var(--primary);
+        color: white;
+        padding-top: 60px;
+        transition: 0.3s;
+        z-index: 10;
+      }
+
+      .side-menu ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .side-menu li {
+        padding: 15px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .side-menu-user {
+        padding: 15px;
+        border-bottom: 2px solid #fff;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      /* CONTENT AREA */
+      .content {
+        width: 100%;
+        padding-bottom: 40px;
+      }
+
+      .search-area {
+        padding: 15px;
+        margin-top: 10px;
+      }
+
+      .search-box {
+        width: 100%;
+        padding: 12px;
+        border-radius: 35px;
+        border: 2px solid var(--primary);
+        font-size: 16px;
+        outline: none;
+      }
+
+      .map-box,
+      .slide {
+        width: 90%;
+        height: 200px;
+        background: #000;
+        margin: auto;
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+
+      .map-box img,
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .dots {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .dot {
+        height: 12px;
+        width: 12px;
+        background: #ccc;
+        display: inline-block;
+        border-radius: 50%;
+        margin: 0 4px;
+        cursor: pointer;
+      }
+
+      .active {
+        background: var(--primary);
+      }
+
+      /* 🔥 DESKTOP MODE */
+      @media (min-width: 768px) {
+        body {
+          display: flex;
+          flex-direction: column;
+        }
+
+        header {
+          padding: 15px 30px;
+          font-size: 22px;
+        }
+
+        #menuBtn {
+          display: none;
+        }
+
+        .side-menu {
+          left: 0 !important;
+          position: fixed;
+        }
+
+        .content {
+          margin-left: 260px;
+        }
+
+        .content {
+          max-width: 1000px;
+          margin: 0 auto;
+          padding-top: 20px;
+        }
+
+        .search-box {
+          max-width: 600px;
+          margin: auto;
+          display: block;
+        }
+
+        .map-box,
+        .slide {
+          height: 300px;
+          max-width: 700px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <span id="menuBtn">☰</span>
+      <h3>UNICLASS 🎓</h3>
+      <span id="calendarIcon">📅 26</span>
+    </header>
+
+    <div class="page-container">
+      <div class="side-menu" id="sideMenu">
+        <div class="side-menu-user">
+          <strong>Nome do Aluno</strong><br />
+          emailAluno@gmail.com
+        </div>
+        <ul>
+          <li>💡 Sugestão</li>
+          <li>📅 Calendário</li>
+          <li>📍 Mapas</li>
+          <li>💬 Comunidades e Eventos</li>
+          <li>⬅ Sair</li>
+        </ul>
+      </div>
+
+      <div class="content">
+        <div class="search-area">
+          <input type="text" class="search-box" placeholder="Pesquisar... 🔍" />
+        </div>
+
+        <div class="map-box">
+          <img src="https://i.ibb.co/PYfVKP5/map-example.png" />
+        </div>
+
+        <div class="slide">
+          <img id="slideImg" src="https://i.ibb.co/r5LJ5yC/ai-event.jpg" />
+        </div>
+
+        <div class="dots">
+          <span class="dot active" onclick="changeSlide(0)"></span>
+          <span class="dot" onclick="changeSlide(1)"></span>
+          <span class="dot" onclick="changeSlide(2)"></span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const menu = document.getElementById("sideMenu");
+      document.getElementById("menuBtn").onclick = () => {
+        menu.style.left = menu.style.left === "0px" ? "-260px" : "0px";
+      };
+
+      const images = [
+        "https://i.ibb.co/r5LJ5yC/ai-event.jpg",
+        "https://i.ibb.co/L5w5dM3/event2.jpg",
+        "https://i.ibb.co/4Vk9y8c/event3.jpg",
+      ];
+      const dots = document.querySelectorAll(".dot");
+      let slideImg = document.getElementById("slideImg");
+
+      function changeSlide(i) {
+        slideImg.src = images[i];
+        dots.forEach((dot) => dot.classList.remove("active"));
+        dots[i].classList.add("active");
+      }
+    </script>
+  </body>
+</html>
