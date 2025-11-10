@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UNICLASS login</title>
-
     <style>
       * {
         margin: 0;
@@ -29,7 +28,7 @@
         align-items: center;
         width: 100%;
         height: 100vh;
-        padding-top: 40px;
+        padding-top: auto;
       }
 
       .logo {
@@ -111,7 +110,10 @@
   </head>
   <body>
     <div class="container">
-      <img class="logo" src="img/lodo_uniclass.png" />
+      <img
+        class="logo"
+        src="https://github.com/Rafaaala/Uniclass/blob/main/img/lodo_uniclass.png?raw=true"
+      />
 
       <div class="input-box">
         <input type="email" id="email" placeholder="E-mail institucional:" />
@@ -129,7 +131,6 @@
         <a href="#">Mudar senha</a>
       </div>
     </div>
-
     <script>
       function validarEmail() {
         const email = document.getElementById("email").value;
