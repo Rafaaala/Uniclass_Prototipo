@@ -1,10 +1,4 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UNICLASS login</title>
-    <style>
+
       * {
         margin: 0;
         padding: 0;
@@ -106,40 +100,4 @@
           background: #e8ecf2;
         }
       }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <img class="logo" src="https://github.com/Rafaaala/Uniclass_Prototipo/blob/main/img/logo_uniclass.png" />
-
-      <div class="input-box">
-        <input type="email" id="email" placeholder="E-mail institucional:" />
-        <div id="emailError" class="error">email inválido</div>
-      </div>
-
-      <div class="input-box">
-        <input type="password" id="senha" placeholder="Senha:" />
-      </div>
-
-      <button onclick="validarEmail()">Entrar</button>
-
-      <div class="links">
-        <a href="#">Esqueci minha senha</a>
-        <a href="#">Mudar senha</a>
-      </div>
-    </div>
-    <script>
-      function validarEmail() {
-        const email = document.getElementById("email").value;
-        const error = document.getElementById("emailError");
-
-        if (!email.includes("@")) {
-          error.style.display = "block";
-        } else {
-          error.style.display = "none";
-          alert("Login válido! (Simulação)");
-        }
-      }
-    </script>
-  </body>
-</html>
+   
