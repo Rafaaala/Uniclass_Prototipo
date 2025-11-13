@@ -20,12 +20,13 @@
         align-items: center;
         justify-content: space-between;
       }
-
       #menuBtn {
         cursor: pointer;
         font-size: 25px;
+        position: relative;
+        z-index: 12;
       }
-
+      
       #calendarIcon {
         font-size: 20px;
         display: flex;

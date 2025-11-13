@@ -1,80 +1,82 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style/home.css">
-    <title>Uniclass App</title>
 
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../public/style/home.css">
+  <title>Uniclass App</title>
 
-  <body>
-    <header>
-      <span id="menuBtn">☰</span>
-      <h3>UNICLASS 🎓</h3>
-      <span id="calendarIcon">
-       
-          <input class="data" type="date" id="data" name="data">
-       
-      </span>
-    </header>
+</head>
 
-    <div class="page-container">
-      <div class="side-menu" id="sideMenu">
-        <div class="side-menu-user">
-          <strong>Nome do Aluno</strong><br />
-          <p>emailAluno@gmail.com</p>
+<body>
+  <header>
+    <span id="menuBtn">☰</span>
+    <h3>UNICLASS 🎓</h3>
+    <span id="calendarIcon">
 
-        </div>
-        <ul>
-          <li>💡 Sugestão</li>
-          <li>📅 Calendário</li>
-          <li>📍 Mapas</li>
-          <li>💬 Comunidades e Eventos</li>
-          <li>⬅ Sair</li>
-        </ul>
+      <input class="data" type="date" id="data" name="data">
+
+    </span>
+  </header>
+
+  <div class="page-container">
+    <div class="side-menu" id="sideMenu">
+      <div class="side-menu-user">
+        <strong>Nome do Aluno</strong><br />
+        <p>emailAluno@gmail.com</p>
+
       </div>
-
-      <div class="content">
-        <div class="search-area">
-          <input type="text" class="search-box" placeholder="Pesquisar... 🔍" />
-        </div>
-
-        <div class="map-box">
-          <img src="https://i.ibb.co/PYfVKP5/map-example.png" />
-        </div>
-
-        <div class="slide">
-          <img id="slideImg" src="https://i.ibb.co/r5LJ5yC/ai-event.jpg" />
-        </div>
-
-        <div class="dots">
-          <span class="dot active" onclick="changeSlide(0)"></span>
-          <span class="dot" onclick="changeSlide(1)"></span>
-          <span class="dot" onclick="changeSlide(2)"></span>
-        </div>
-      </div>
+      <ul>
+        <li>💡 Sugestão</li>
+        <li>📅 Calendário</li>
+        <li>📍 Mapas</li>
+        <li>💬 Comunidades e Eventos</li>
+        <li>⬅ Sair</li>
+      </ul>
     </div>
 
-    <script>
-      const menu = document.getElementById("sideMenu");
-      document.getElementById("menuBtn").onclick = () => {
-        menu.style.left = menu.style.left === "0px" ? "-260px" : "0px";
-      };
+    <div class="content">
+      <div class="search-area">
+        <input type="text" class="search-box" placeholder="Pesquisar... 🔍" />
+      </div>
 
-      const images = [
-        "https://i.ibb.co/r5LJ5yC/ai-event.jpg",
-        "https://i.ibb.co/L5w5dM3/event2.jpg",
-        "https://i.ibb.co/4Vk9y8c/event3.jpg",
-      ];
-      const dots = document.querySelectorAll(".dot");
-      let slideImg = document.getElementById("slideImg");
+      <div class="map-box">
+        <img src="https://i.ibb.co/PYfVKP5/map-example.png" />
+      </div>
 
-      function changeSlide(i) {
-        slideImg.src = images[i];
-        dots.forEach((dot) => dot.classList.remove("active"));
-        dots[i].classList.add("active");
-      }
-    </script>
-  </body>
+      <div class="slide">
+        <img id="slideImg" src="https://i.ibb.co/r5LJ5yC/ai-event.jpg" />
+      </div>
+
+      <div class="dots">
+        <span class="dot active" onclick="changeSlide(0)"></span>
+        <span class="dot" onclick="changeSlide(1)"></span>
+        <span class="dot" onclick="changeSlide(2)"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const menu = document.getElementById("sideMenu");
+    document.getElementById("menuBtn").onclick = () => {
+      menu.style.left = menu.style.left === "0px" ? "-260px" : "0px";
+    };
+
+    const images = [
+      "https://i.ibb.co/r5LJ5yC/ai-event.jpg",
+      "https://i.ibb.co/L5w5dM3/event2.jpg",
+      "https://i.ibb.co/4Vk9y8c/event3.jpg",
+    ];
+    const dots = document.querySelectorAll(".dot");
+    let slideImg = document.getElementById("slideImg");
+
+    function changeSlide(i) {
+      slideImg.src = images[i];
+      dots.forEach((dot) => dot.classList.remove("active"));
+      dots[i].classList.add("active");
+    }
+  </script>
+</body>
+
 </html>
